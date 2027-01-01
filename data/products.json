@@ -1,1 +1,67 @@
-[]
+[
+  {
+    "num": "#01",
+    "code": "01",
+    "productId": "9752780983",
+    "searchKeyword": "304 스텐 냄비뚜껑·스푼 다기능 거치대",
+    "category": "주방",
+    "title": "304 스텐 냄비뚜껑·스푼 다기능 거치대",
+    "summary": "뚜껑은 세워서, 스푼은 고리에! 조리 중 냄비뚜껑·국자 올려둘 자리가 하나로 끝나는 304 스테인리스 거치대.",
+    "price": "18,900원",
+    "badge": "로켓배송",
+    "image": "img/01.jpg",
+    "coupangUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF2059178&pageKey=9752780983&itemId=29202826619&vendorItemId=96152614544&traceid=V0-153-4ea70289fb40554a&requestid=20270101174336109144027707&token=31850C%7CMIXED&pt=0&slot=7"
+  },
+  {
+    "num": "#02",
+    "code": "02",
+    "productId": "9830946930",
+    "searchKeyword": "4in1 분무형 유리창 청소 도구",
+    "category": "청소·욕실",
+    "title": "4in1 분무형 유리창 청소 도구",
+    "summary": "물통 내장 스프레이+스퀴지 4in1. 높은 창문도 물 뿌리고 한 번에 닦는 분무형 유리창 청소 도구.",
+    "price": "18,400원",
+    "badge": "로켓배송",
+    "image": "img/02.jpg",
+    "coupangUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF2059178&pageKey=9830946930&itemId=29445723899&vendorItemId=96428105525&traceid=V0-153-83874890dbad6405&requestid=20270101174418181321719593&token=31850C%7CMIXED&pt=0&slot=6"
+  },
+  {
+    "num": "#03",
+    "code": "03",
+    "productId": "8401644221",
+    "searchKeyword": "라임키친 무타공 접착식 슬라이딩 선반",
+    "category": "주방 수납",
+    "title": "라임키친 무타공 접착식 슬라이딩 선반",
+    "summary": "붙이기만 하면 캐비닛 속이 서랍으로 변신. 양념통·식기류가 한 번에 슥 나오는 무타공 접착식 슬라이딩 선반.",
+    "price": "30,800원",
+    "badge": "로켓배송",
+    "image": "img/03.jpg",
+    "coupangUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF2059178&pageKey=8401644221&itemId=24286450535&vendorItemId=91302700240&traceid=V0-153-fe64dd9e35bd50fe&clickBeacon=6b186540-05bf-11f2-be59-d12c3968378a%7E3&requestid=20270101174329491316279899&token=31850C%7CMIXED&pt=1&slot=1"
+  },
+  {
+    "num": "#04",
+    "code": "04",
+    "productId": "9777333920",
+    "searchKeyword": "네센트 2단 슬라이드 계란 보관함 32구",
+    "category": "주방 수납",
+    "title": "네센트 2단 슬라이드 계란 보관함 32구",
+    "summary": "냉장고 계란, 슬라이드 서랍으로 한눈에 32구. 왕란도 넉넉한 대용량 계란 보관함.",
+    "price": "19,800원",
+    "badge": "로켓배송",
+    "image": "img/04.jpg",
+    "coupangUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF2059178&pageKey=9777333920&itemId=29269429398&vendorItemId=96189568402&traceid=V0-153-bcd04b80fcf26a6b&requestid=20270101174333006327263833&token=31850C%7CMIXED&pt=0&slot=9"
+  },
+  {
+    "num": "#05",
+    "code": "05",
+    "productId": "9840952845",
+    "searchKeyword": "파워대가 접이식 신발 건조기 X2-S",
+    "category": "세탁·건조",
+    "title": "파워대가 접이식 신발 건조기 X2-S",
+    "summary": "젖은 운동화도 5단계 타이머 순환 온풍으로 건조. 접어서 서랍에 쏙 들어가는 접이식 신발 건조기.",
+    "price": "22,800원",
+    "badge": "로켓배송",
+    "image": "img/05.jpg",
+    "coupangUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF2059178&pageKey=9840952845&itemId=29477913212&vendorItemId=96386209861&traceid=V0-153-9f9d2954cf41a798&clickBeacon=83f59970-05bf-11f2-b468-e27c5f3dd9d4%7E3&requestid=20270101174411206156832345&token=31850C%7CMIXED&pt=1&slot=1"
+  }
+]
