@@ -1,131 +1,372 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>꿀템도사 | 오늘의 꿀템 추천</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>꿀템도사 · 살림 꿀템 모음</title>
+  <meta name="description" content="꿀템도사(@kkultemdosa) 쇼츠에 소개된 살림 꿀템 번호별 쿠팡 바로가기">
+  <meta property="og:title" content="꿀템도사 · 살림 꿀템 모음">
+  <meta property="og:description" content="영상 속 번호로 빠르게 찾는 살림 꿀템 모음">
   <style>
+    :root {
+      --bg: #fafaf9;
+      --surface: #ffffff;
+      --line: #e7e5e4;
+      --text: #1c1917;
+      --muted: #57534e;
+      --accent: #e11d48;
+      --accent-soft: #fff1f2;
+      --coupang: #0073e9;
+      --coupang-dark: #005bb5;
+      --tag-bg: #f5f5f4;
+      --shadow: 0 8px 24px rgba(28, 25, 23, 0.06);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111110;
+        --surface: #1c1b1a;
+        --line: #2e2c2a;
+        --text: #f5f5f4;
+        --muted: #a8a29e;
+        --accent: #fb7185;
+        --accent-soft: #31151d;
+        --tag-bg: #292725;
+        --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      }
+    }
+    * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: "Noto Sans KR", sans-serif;
-      background-color: #fff9f0;
-      color: #333;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
     }
-
-    .notice {
-      background-color: #f0f0f0;
-      color: #555;
+    .wrap {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 28px 16px 48px;
+    }
+    .hero {
       text-align: center;
-      font-size: 14px;
-      padding: 10px 5px;
-      border-bottom: 1px solid #ddd;
+      margin-bottom: 20px;
     }
-
-    header {
-      text-align: center;
-      background-color: #ffb84d;
-      padding: 30px 10px 20px;
-    }
-
-    header img {
-      width: 120px;
-      height: auto;
+    .avatar {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 12px;
       border-radius: 50%;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+      background: linear-gradient(135deg, #fbbf24, #f97316);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      box-shadow: var(--shadow);
     }
-
-    header h1 {
-      margin-top: 15px;
-      font-size: 28px;
-      font-weight: 700;
-      color: #3a2d16;
+    .hero h1 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
     }
-
-    main {
-      max-width: 1000px;
-      margin: 40px auto;
-      padding: 0 20px;
-    }
-
-    h2 {
-      text-align: center;
-      color: #5a3c00;
-      margin-bottom: 30px;
-    }
-
-    .product-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 20px;
-      justify-items: center;
-    }
-
-    .product-card {
-      background: #fff;
-      border-radius: 12px;
-      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
-      text-align: center;
-      padding: 15px;
-      transition: all 0.3s ease;
-      width: 150px;
-    }
-
-    .product-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 6px 16px rgba(0,0,0,0.2);
-    }
-
-    iframe {
-      border-radius: 8px;
-      border: none;
-      width: 120px;
-      height: 240px;
-    }
-
-    footer {
-      text-align: center;
-      padding: 30px 10px;
-      background: #ffb84d;
-      color: #3a2d16;
+    .hero p {
+      margin: 6px 0 10px;
       font-size: 14px;
+      color: var(--muted);
     }
-
-    @media (max-width: 600px) {
-      .product-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
+    .yt-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .search-box {
+      position: sticky;
+      top: 10px;
+      z-index: 10;
+      margin: 18px 0 14px;
+    }
+    .search-input {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 15px;
+      box-shadow: var(--shadow);
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--coupang); }
+    .cats {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 2px 0 12px;
+      scrollbar-width: none;
+    }
+    .cats::-webkit-scrollbar { display: none; }
+    .cat-btn {
+      flex: 0 0 auto;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .cat-btn.active {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+    }
+    .list {
+      display: grid;
+      gap: 14px;
+    }
+    .card {
+      display: grid;
+      grid-template-columns: 112px 1fr;
+      gap: 14px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 12px;
+      box-shadow: var(--shadow);
+      align-items: center;
+    }
+    .thumb {
+      width: 112px;
+      height: 112px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #fff;
+      border: 1px solid var(--line);
+      position: relative;
+    }
+    .thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .num-pill {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      background: rgba(28, 25, 23, 0.86);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+    }
+    .info { min-width: 0; }
+    .meta {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      margin-bottom: 4px;
+      flex-wrap: wrap;
+    }
+    .tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--tag-bg);
+      color: var(--muted);
+    }
+    .tag.rocket {
+      background: #eff6ff;
+      color: #1d4ed8;
+    }
+    .title {
+      margin: 0 0 4px;
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.32;
+      word-break: keep-all;
+    }
+    .desc {
+      margin: 0 0 8px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.4;
+      word-break: keep-all;
+    }
+    .bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .price {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 14px;
+      border-radius: 10px;
+      background: var(--coupang);
+      color: #fff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 800;
+      transition: background 0.15s ease;
+    }
+    .cta:hover { background: var(--coupang-dark); }
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 36px 12px;
+      font-size: 14px;
+      border: 1px dashed var(--line);
+      border-radius: 16px;
+    }
+    footer {
+      margin-top: 28px;
+      padding: 16px 14px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.6;
+    }
+    footer strong { color: var(--text); }
+    @media (max-width: 420px) {
+      .card { grid-template-columns: 96px 1fr; gap: 11px; padding: 10px; }
+      .thumb { width: 96px; height: 96px; }
+      .title { font-size: 14px; }
+      .cta { width: 100%; margin-top: 4px; }
     }
   </style>
 </head>
 <body>
+  <main class="wrap">
+    <header class="hero">
+      <div class="avatar" aria-hidden="true">🍯</div>
+      <h1>꿀템도사</h1>
+      <p>영상 속 번호로 바로 찾는 살림 꿀템 모음</p>
+      <a class="yt-link" href="https://www.youtube.com/@kkultemdosa" target="_blank" rel="noopener">▶ @kkultemdosa 유튜브 채널</a>
+    </header>
 
-  <div class="notice">
-    이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
-  </div>
-
-  <header>
-    <img src="chrome_MvcOddibqs.png" alt="꿀템도사 로고" />    
-  </header>
-
-  <main>
-    <h2>오늘의 꿀템 ✨</h2>
-    <div class="product-grid">
-      <div class="product-card"><iframe src="https://coupa.ng/ckgcd9" referrerpolicy="unsafe-url" scrolling="no"></iframe></div>
-      <div class="product-card"><iframe src="https://coupa.ng/ckgceF" referrerpolicy="unsafe-url" scrolling="no"></iframe></div>
-      <div class="product-card"><iframe src="https://coupa.ng/ckilOJ" referrerpolicy="unsafe-url" scrolling="no"></iframe></div>
-      <div class="product-card"><iframe src="https://coupa.ng/ckiv81" referrerpolicy="unsafe-url" scrolling="no"></iframe></div> 
-      <div class="product-card"><iframe src="https://coupa.ng/ckohX5" referrerpolicy="unsafe-url" scrolling="no"></iframe></div>
-      <div class="product-card"><iframe src="https://coupa.ng/ckq7NO" referrerpolicy="unsafe-url" scrolling="no"></iframe></div>
-      <div class="product-card"><iframe src="https://coupa.ng/cksalf" referrerpolicy="unsafe-url" scrolling="no"></iframe></div>
-      <div class="product-card"><iframe src="https://coupa.ng/ckGHQy" referrerpolicy="unsafe-url" scrolling="no"></iframe></div>
-      <div class="product-card"><iframe src="https://coupa.ng/ckLMOg" referrerpolicy="unsafe-url" scrolling="no"></iframe></div>
-      <div class="product-card"><iframe src="https://coupa.ng/ck1PYJ" referrerpolicy="unsafe-url" scrolling="no"></iframe></div>
+    <div class="search-box">
+      <input class="search-input" id="q" type="search" placeholder="번호(#03, #04) 또는 제품명 검색..." autocomplete="off">
     </div>
+
+    <nav class="cats" id="cats" aria-label="카테고리 필터"></nav>
+    <section class="list" id="list" aria-live="polite"></section>
+
+    <footer>
+      <strong>안내</strong> 이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.<br>
+      표시된 가격은 등록 시점 기준이며 쿠팡 실시간 변동에 따라 달라질 수 있어요.
+    </footer>
   </main>
 
-  <footer>
-    © 꿀템도사 All rights reserved.
-  </footer>
+  <script>
+    const FALLBACK = [
+      {
+        num: "#04",
+        code: "04",
+        category: "청소·욕실",
+        title: "젠이드 6세대 무선 전동 화장실 청소솔 6in1",
+        summary: "쪼그려 앉아 닦지 않고 연장봉으로 바닥·욕조·세면대 물때를 3분 만에 정리",
+        price: "53,900원",
+        badge: "로켓배송",
+        image: "img/04.jpg",
+        coupangUrl: "https://link.coupang.com/a/jW0YZCLkrc"
+      },
+      {
+        num: "#03",
+        code: "03",
+        category: "수납·현관",
+        title: "마그네틱 자석 현관문 키홀더 선반형",
+        summary: "타공 없이 현관문에 착! 차키·마스크·우편물까지 한 번에 정리하는 6구 선반",
+        price: "13,900원",
+        badge: "로켓배송",
+        image: "img/03.jpg",
+        coupangUrl: "https://link.coupang.com/a/jW0YZxiTuK"
+      }
+    ];
 
+    let allItems = [];
+    let currentCat = "전체";
+
+    function renderCats() {
+      const cats = ["전체", ...new Set(allItems.map(i => i.category))];
+      const nav = document.getElementById("cats");
+      nav.innerHTML = cats.map(c =>
+        `<button class="cat-btn ${c === currentCat ? "active" : ""}" data-cat="${c}">${c}</button>`
+      ).join("");
+      nav.querySelectorAll(".cat-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          currentCat = btn.dataset.cat;
+          renderCats();
+          renderList();
+        });
+      });
+    }
+
+    function renderList() {
+      const q = (document.getElementById("q").value || "").trim().toLowerCase().replace(/^#/, "");
+      const filtered = allItems.filter(item => {
+        if (currentCat !== "전체" && item.category !== currentCat) return false;
+        if (!q) return true;
+        return [item.num, item.code, item.category, item.title, item.summary]
+          .join(" ").toLowerCase().includes(q);
+      });
+      const el = document.getElementById("list");
+      if (!filtered.length) {
+        el.innerHTML = `<div class="empty">일치하는 상품이 없어요. 번호(#03, #04)나 다른 키워드로 검색해 보세요.</div>`;
+        return;
+      }
+      el.innerHTML = filtered.map(item => `
+        <article class="card">
+          <div class="thumb">
+            <img src="${item.image}" alt="${item.title}" loading="lazy">
+            <span class="num-pill">${item.num}</span>
+          </div>
+          <div class="info">
+            <div class="meta">
+              <span class="tag">${item.category}</span>
+              ${item.badge ? `<span class="tag rocket">${item.badge}</span>` : ""}
+            </div>
+            <h2 class="title">${item.title}</h2>
+            <p class="desc">${item.summary || ""}</p>
+            <div class="bottom">
+              <span class="price">${item.price || ""}</span>
+              <a class="cta" href="${item.coupangUrl}" target="_blank" rel="noopener sponsored">쿠팡에서 보기 ↗</a>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    document.getElementById("q").addEventListener("input", renderList);
+
+    fetch("data/products.json")
+      .then(r => r.ok ? r.json() : FALLBACK)
+      .then(data => { allItems = Array.isArray(data) && data.length ? data : FALLBACK; renderCats(); renderList(); })
+      .catch(() => { allItems = FALLBACK; renderCats(); renderList(); });
+  </script>
 </body>
 </html>
